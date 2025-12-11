@@ -1,0 +1,381 @@
+
+@keyframes neonPulse {
+  0%   { background: var(--bg-start); box-shadow: inset 0 0 40px var(--pulse-1); }
+  50%  { background: var(--bg-mid);  box-shadow: inset 0 0 80px var(--pulse-2); }
+  100% { background: var(--bg-start); box-shadow: inset 0 0 40px var(--pulse-1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes floatCards {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===========================
+   THEME VARIABLES
+   :root = DARK (default)
+   html.light = LIGHT overrides
+   =========================== */
+:root{
+  /* Background shades */
+  --bg-start: #14001f;
+  --bg-mid:   #1a0028;
+
+  /* Panels / cards */
+  --panel-bg: rgba(255,255,255,0.08);     /* glass card in dark */
+  --card-border: rgba(255,255,255,0.18);
+  --glass-shadow: 0 0 18px rgba(118,58,255,0.28);
+
+  /* Text */
+  --text: #f2d6ff;          /* general text */
+  --muted: rgba(242,214,255,0.7);
+
+  /* Inputs */
+  --input-bg: rgba(255,255,255,0.12);
+  --input-border: rgba(255,255,255,0.22);
+  --input-focus: #d36aff;
+
+  /* Primary / accents */
+  --primary-grad: linear-gradient(90deg,#ff8b3d,#ff3d6e);
+  --cta-bg: linear-gradient(90deg,#ff8b3d,#ff3d6e);
+  --btn-text: #ffffff;
+
+  /* Neon pulse colors */
+  --pulse-1: rgba(150,0,255,0.15);
+  --pulse-2: rgba(200,0,255,0.25);
+
+  /* Table rows */
+  --table-row-bg: rgba(255,255,255,0.08);
+
+  /* Chart text (used by JS via getComputedStyle) */
+  --chart-text: #f8f4ff;
+
+  /* Status colors */
+  --income-color: #00ffcc;
+  --expense-color: #ff4d6d;
+  --balance-color: #7db3ff;
+
+  /* Misc */
+  --radius: 12px;
+}
+
+/* LIGHT THEME OVERRIDES */
+html.light {
+  --bg-start: #f6f8fb;
+  --bg-mid: #eef2f7;
+
+  --panel-bg: #ffffff;
+  --card-border: rgba(0,0,0,0.06);
+  --glass-shadow: 0 6px 20px rgba(10,10,50,0.06);
+
+  --text: #111111;
+  --muted: rgba(11,27,43,0.65);
+
+  --input-bg: rgba(0,0,0,0.03);
+  --input-border: rgba(0,0,0,0.08);
+  --input-focus: #4f46e5;
+
+  --primary-grad: linear-gradient(90deg,#4f46e5,#06b6d4);
+  --cta-bg: linear-gradient(90deg,#4f46e5,#06b6d4);
+  --btn-text: #ffffff;
+
+  --pulse-1: rgba(80,120,255,0.06);
+  --pulse-2: rgba(120,160,255,0.12);
+
+  --table-row-bg: rgba(0,0,0,0.03);
+
+  --chart-text: #1b2430;
+
+  --income-color: #007a53;
+  --expense-color: #c0392b;
+  --balance-color: #1f6feb;
+}
+
+/* ===========================
+   GLOBAL BASE STYLES
+   =========================== */
+* { box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg-start);
+  color: var(--text);
+  padding: 20px;
+  animation: neonPulse 6s ease-in-out infinite;
+  transition: background .35s ease, color .35s ease;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.main-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 28px;
+}
+
+/* Glass card base */
+.glass-card {
+  background: var(--panel-bg);
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 24px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(12px);
+  transition: background .35s ease, border .35s ease, box-shadow .35s ease, transform .2s ease;
+  animation: fadeIn .42s ease both;
+}
+.glass-card:hover { transform: translateY(-6px); }
+
+/* Headings */
+.glass-card h2, .glass-card h3 {
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Small app header area */
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.app-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 0 10px rgba(0,0,0,0.12);
+}
+.subtitle { color: var(--muted); font-size: 15px; }
+
+/* ---------------------------
+   FORMS / LABELS / INPUTS
+   --------------------------- */
+label, .form-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--input-border);
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 15px;
+  transition: border .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.form-section input::placeholder,
+.form-section textarea::placeholder { color: var(--muted); opacity: 1; }
+
+.form-section select option {
+  background: var(--panel-bg);
+  color: var(--text);
+}
+
+/* focus */
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  border-color: var(--input-focus);
+  box-shadow: 0 0 8px rgba(0,0,0,0.08);
+}
+
+/* Buttons */
+.btn, button {
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+}
+
+/* Primary CTA (neon/gradient) */
+.neon-cta, .btn-primary {
+  background: var(--cta-bg);
+  color: var(--btn-text);
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+.neon-cta:hover, .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+
+/* Secondary small neon button */
+.import-btn-neon, .export-btn {
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, rgba(168,85,247,0.95), rgba(236,72,153,0.95));
+  color: #fff;
+  box-shadow: 0 0 10px rgba(168,85,247,0.25);
+}
+.import-btn-neon:hover, .export-btn:hover { transform: translateY(-2px); }
+
+/* ---------------------------
+   SUMMARY CARDS
+   --------------------------- */
+.summary-section { display: flex; gap: 15px; align-items: stretch; }
+.summary-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  min-height: 120px;
+  padding: 18px;
+}
+.summary-card small, .summary-card .label-text {
+  display:block;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 14px;
+}
+.stat-value, .summary-card p {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 8px;
+  text-shadow: none;
+}
+
+/* status colors override */
+.summary-card.income .stat-value, #incomeDisplay { color: var(--income-color); text-shadow: 0 0 10px rgba(0,0,0,0.06); }
+.summary-card.expense .stat-value, #expenseDisplay { color: var(--expense-color); text-shadow: 0 0 10px rgba(0,0,0,0.06); }
+.summary-card.balance .stat-value, #balanceDisplay { color: var(--balance-color); text-shadow: 0 0 10px rgba(0,0,0,0.06); }
+
+/* ---------------------------
+   NAVBAR / HEADER
+   --------------------------- */
+.header-glass-custom {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.18);
+}
+.brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.logo-badge {
+  font-size: 22px;
+  display:inline-block;
+  padding:6px 8px;
+  border-radius:8px;
+  filter: drop-shadow(0 0 8px rgba(0,0,0,0.18));
+}
+
+/* Navbar buttons */
+.navbar .btn, .header-right .btn {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+html.light .navbar .btn, html.light .header-right .btn {
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* theme toggle */
+#themeToggle {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+html.light #themeToggle { border: 1px solid rgba(0,0,0,0.08); }
+
+/* ---------------------------
+   TABLES
+   --------------------------- */
+.table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+}
+
+.table-section th, .table-section td {
+  padding: 12px 14px;
+  text-align: center;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.table-section tbody tr {
+  background: var(--table-row-bg);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+html.light .table-section tbody tr { border-bottom: 1px solid rgba(0,0,0,0.04); }
+
+/* hover */
+.table-section tbody tr:hover {
+  background: rgba(255,255,255,0.12);
+}
+html.light .table-section tbody tr:hover {
+  background: rgba(0,0,0,0.06);
+}
+
+/* ---------------------------
+   EXPENSE BREAKDOWN / CHART LEGEND
+   --------------------------- */
+.chart-card { padding: 18px; }
+#expenseLegend { display:flex; flex-direction:column; gap:8px; max-height:220px; overflow:auto; padding-right:6px; }
+.expense-legend-item {
+  display:flex; align-items:center; gap:10px; justify-content:space-between;
+  background: rgba(255,255,255,0.03); padding:8px 10px; border-radius:10px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+html.light .expense-legend-item { background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.04); }
+
+.legend-color { width:14px; height:14px; border-radius:4px; box-shadow: 0 0 8px rgba(0,0,0,0.12); }
+.expense-category { font-weight:600; color: var(--text); }
+.expense-percentage { font-weight:700; color: var(--muted); }
+
+/* summary list */
+.expense-summary-list .col-8 { color: var(--text); font-weight:600; }
+.expense-summary-list .col-4 { text-align:right; color: var(--muted); font-weight:700; }
+
+/* ---------------------------
+   RESPONSIVE
+   --------------------------- */
+@media (max-width: 900px) {
+  .main-wrapper { padding: 16px; width: 95%; }
+  .summary-section { flex-direction: column; }
+}
+
+/* ---------------------------
+   FLOATING / SUBTLE ANIMATIONS
+   --------------------------- */
+.glass-card, .summary-card {
+  animation: floatCards 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------------------------
+   UTILITIES (keep at bottom)
+   --------------------------- */
+.hidden { display: none !important; }
+.text-muted { color: var(--muted) !important; }
+
+

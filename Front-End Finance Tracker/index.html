@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finance Tracker Web</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+
+ <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg header-glass-custom py-2">
+  <div class="container-fluid">
+
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center gap-2" >
+      <span class="logo-badge">💸</span>
+      <span class="brand-text">Finance Tracker</span>
+    </a>
+
+    <div class="d-flex ms-auto gap-3 align-items-center">
+    <button id="themeToggle" class="btn btn-sm btn-outline-light" aria-pressed="false" title="Toggle light / dark">
+    <span id="themeIcon">🌙</span>
+    <span class="visually-hidden">Toggle theme</span>
+    </button>
+      <button id="exportBtn" class="import-btn-neon">Export</button>
+    </div>
+  </div>
+</nav>
+
+  <!-- MAIN -->
+  <main class="container main-wrapper py-4">
+
+    <!-- ROW: Form + Summary -->
+    <div class="row g-4 align-items-start">
+
+      <!-- ADD FORM -->
+      <div class="col-lg-8">
+        <section class="glass-card neon-glow p-4">
+          <h4 class="mb-3 neon-title">➕ Add Transaction</h4>
+          
+          <form id="transactionForm" class="row g-3">
+            <div class="col-md-7">
+              <label class="form-label">Title</label>
+              <input id="title" class="form-control dark-input" placeholder="Menu" required>
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label">Amount (₹)</label>
+              <input id="amount" type="number" class="form-control dark-input" placeholder="1000" required>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label ">Type</label>
+              <select id="type" class="form-select dark-select">
+                <option value="All types">Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Category</label>
+              <select id="category" class="form-select dark-select">
+                <option>Categories</option>
+                <option>Salary</option>
+                <option>Food</option>
+                <option>Bills</option>
+                <option>Shopping</option>
+                <option>Travel</option>
+                <option>Others</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Date</label>
+              <input id="date" type="date" class="form-control dark-input">
+            </div>
+            <div class="col-12 d-flex justify-content-center">
+                <button id="addTransactionBtn" class="btn neon-cta px-4">Add Transaction</button>
+            </div>
+
+          </form>
+        </section>
+      </div>
+
+      
+      <!-- SUMMARY CARDS -->
+      <div class="col-lg-4">
+        <div class="d-grid gap-3">
+          <div class="glass-card neon-stat p-3">
+            <small class="summary-label">Income</small>
+            <div class="stat-value" id="incomeDisplay">₹0</div>
+          </div>
+
+          <div class="glass-card neon-stat p-3">
+            <small class="summary-label">Expenses</small>
+            <div class="stat-value" id="expenseDisplay">₹0</div>
+          </div>
+
+          <div class="glass-card neon-stat p-3">
+            <small class="summary-label">Balance</small>
+            <div class="stat-value" id="balanceDisplay">₹0</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FILTERS -->
+    <section class="glass-card neon-glow p-3 mt-4">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <input id="search" class="form-control dark-input" placeholder="Search by title...">
+        </div>
+        <div class="col-md-3">
+          <select id="filterCategory" class="form-select dark-select">
+            <option value="all">All Categories</option>
+            <option>Salary</option>
+            <option>Food</option>
+            <option>Bills</option>
+            <option>Shopping</option>
+            <option>Travel</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select id="filterType" class="form-select dark-select">
+            <option value="all">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS TABLE -->
+    <section class="glass-card table-card neon-glow p-3 mt-4">
+      <h5 class="text-light mb-3">Transactions</h5>
+      <div class="table-responsive">
+        <table class="table table-borderless text-light align-middle" id="transactionsTableElm">
+          <thead>
+            <tr class="text-muted small">
+              <th>Title</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+   <!-- EXPENSE BREAKDOWN (insert into index.html) -->
+<section class="glass-card chart-card neon-glow p-3 mt-4" id="expenseBreakdownCard">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="card-title m-0">Expense Breakdown</h5>
+    <div class="d-flex gap-2">
+      <button id="exportExpenseCsvBtn" class="btn btn-sm btn-outline-light">Export CSV</button>
+      <button id="refreshExpenseBtn" class="btn btn-sm btn-light">Refresh</button>
+    </div>
+  </div>
+
+  <div class="row g-3 align-items-center">
+    <div class="col-md-6">
+      <canvas id="expenseBreakdownChart" height="220"></canvas>
+    </div>
+
+    <div class="col-md-6">
+      <div id="expenseLegend" class="mb-3"></div>
+
+      <div class="expense-summary-list" id="expenseSummaryList" style="margin-top:6px;"></div>
+
+      <div class="mt-3">
+        <small class="text-muted">Total expenses</small>
+        <div id="totalExpenses" style="font-weight:800; font-size:20px; margin-top:6px;">₹0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <!-- Bootstrap bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
